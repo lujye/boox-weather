@@ -41,12 +41,10 @@ const WeatherIcons = {
       "ico-sunset": `<path d="M5 22h22M16 6v4M9 12l2 2M23 12l-2 2M10 22a6 6 0 0 1 12 0"/><polyline points="13 7 16 10 19 7"/>`,
       "ico-wind": `<path d="M4 11h16a3 3 0 1 0-3-3M4 17h20a3 3 0 1 1-3 3M4 23h11"/>`,
       "ico-humidity": `<path d="M16 5s-8 9-8 14a8 8 0 0 0 16 0c0-5-8-14-8-14z"/>`,
-      "ico-uv": `<circle cx="16" cy="16" r="6"/><line x1="16" y1="4" x2="16" y2="7"/><line x1="16" y1="25" x2="16" y2="28"/><line x1="4" y1="16" x2="7" y2="16"/><line x1="25" y1="16" x2="28" y2="16"/>`,
       "ico-pop": `<path d="M6 16a10 10 0 0 1 20 0H6zM16 16v9a2 2 0 0 1-4 0"/>`,
       "ico-comfort": `<circle cx="16" cy="16" r="10"/><path d="M12 19s1.5 2 4 2 4-2 4-2"/><circle cx="12.5" cy="13" r="1.2" fill="#000"/><circle cx="19.5" cy="13" r="1.2" fill="#000"/>`,
       "ico-wx": `<path d="M8 22h15a5 5 0 0 0 1-9.9A7 7 0 0 0 10 10a5.5 5.5 0 0 0-2 12z"/>`,
-      "ico-range": `<path d="M14 6v12.5a4.5 4.5 0 1 0 4 0V6a2 2 0 0 0-4 0z"/>`,
-      "ico-dew": `<circle cx="16" cy="18" r="6"/><path d="M16 6v6"/>`
+      "ico-range": `<path d="M14 6v12.5a4.5 4.5 0 1 0 4 0V6a2 2 0 0 0-4 0z"/>`
     };
     for (const [id, path] of Object.entries(icons)) {
       const el = document.getElementById(id);

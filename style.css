@@ -23,7 +23,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  height: 42%;
+  height: 41%;
 }
 
 .current-left {
@@ -34,8 +34,8 @@ body {
 }
 
 .main-icon svg {
-  width: 124px;
-  height: 124px;
+  width: 120px;
+  height: 120px;
   stroke: #000000;
   fill: none;
 }
@@ -52,7 +52,7 @@ body {
 }
 
 .temp-val {
-  font-size: 114px;
+  font-size: 112px;
   font-weight: 800;
   letter-spacing: -4px;
 }
@@ -73,7 +73,7 @@ body {
 
 /* 右上角地點與5日預報 */
 .forecast-right {
-  width: 54%;
+  width: 55%;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -87,6 +87,7 @@ body {
   border-bottom: 2.5px solid #000000;
   padding-bottom: 3px;
   line-height: 1.15;
+  cursor: pointer;
 }
 
 .date-subtitle {
@@ -129,33 +130,33 @@ body {
   margin-top: 3px;
 }
 
-/* 下半部：左 2x5 指標 + 右雙軸圖表 */
+/* 下半部：左 2x4 指標（36%） + 右加寬雙軸圖表（63%） */
 .bottom-section {
   display: flex;
   justify-content: space-between;
   align-items: stretch;
-  height: 53%;
+  height: 54%;
   padding-top: 4px;
 }
 
 .metrics-grid {
-  width: 43%;
+  width: 36%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: repeat(5, 1fr);
-  gap: 4px 10px;
-  padding-right: 8px;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 6px 8px;
+  padding-right: 6px;
 }
 
 .metric-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .metric-icon svg {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   stroke: #000000;
   fill: none;
   flex-shrink: 0;
@@ -164,16 +165,16 @@ body {
 .metric-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
+  line-height: 1.18;
 }
 
 .metric-label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 }
 
 .metric-value {
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 900;
 }
 
@@ -183,7 +184,7 @@ body {
 }
 
 .chart-box {
-  width: 56%;
+  width: 63%;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;

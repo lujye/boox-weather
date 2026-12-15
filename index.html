@@ -22,13 +22,13 @@
       </div>
 
       <div class="forecast-right">
-        <div class="location-title" id="location-title">定位中...</div>
+        <div class="location-title" id="location-title" title="點擊可重設 CWA 授權碼">定位中...</div>
         <div class="date-subtitle" id="date-subtitle">--月--日 星期-</div>
         <div class="daily-row" id="daily-row"></div>
       </div>
     </div>
 
-    <!-- 下半部：左 2x5 環境指標、右 24 小時溫雨雙軸趨勢圖 -->
+    <!-- 下半部：左 2x4 環境指標（已移除紫外線與露點）、右加寬趨勢圖 -->
     <div class="bottom-section">
       <div class="metrics-grid" id="metrics-grid">
         <div class="metric-item">
@@ -60,13 +60,6 @@
           </div>
         </div>
         <div class="metric-item">
-          <div class="metric-icon" id="ico-uv"></div>
-          <div class="metric-text">
-            <span class="metric-label">紫外線指數</span>
-            <span class="metric-value" id="val-uv">--</span>
-          </div>
-        </div>
-        <div class="metric-item">
           <div class="metric-icon" id="ico-pop"></div>
           <div class="metric-text">
             <span class="metric-label">降雨機率</span>
@@ -94,17 +87,10 @@
             <span class="metric-value" id="val-range">--° / --°</span>
           </div>
         </div>
-        <div class="metric-item">
-          <div class="metric-icon" id="ico-dew"></div>
-          <div class="metric-text">
-            <span class="metric-label">露點溫度</span>
-            <span class="metric-value" id="val-dew">--°</span>
-          </div>
-        </div>
       </div>
 
       <div class="chart-box">
-        <svg id="weather-chart" viewBox="0 0 480 200" preserveAspectRatio="none"></svg>
+        <svg id="weather-chart" viewBox="0 0 540 210" preserveAspectRatio="none"></svg>
       </div>
     </div>
 

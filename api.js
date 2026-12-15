@@ -9,7 +9,6 @@ const WeatherAPI = {
     "連江縣": 81, "金門縣": 85
   },
 
-  // 1. 從瀏覽器 localStorage 讀取或要求輸入授權碼
   getApiKey() {
     let key = localStorage.getItem("CWA_API_KEY");
     if (!key) {
@@ -21,12 +20,10 @@ const WeatherAPI = {
     return key ? key.trim() : "";
   },
 
-  // 2. 清除本機儲存的授權碼（供重設使用）
   resetApiKey() {
     localStorage.removeItem("CWA_API_KEY");
   },
 
-  // 3. 取得定位（含 4.5 秒強制逾時保護）
   getLocation() {
     return new Promise((resolve) => {
       let resolved = false;
@@ -67,7 +64,6 @@ const WeatherAPI = {
     });
   },
 
-  // 4. 抓取並整合氣象資料
   async fetchDashboardData() {
     const apiKey = this.getApiKey();
     if (!apiKey) {
@@ -85,7 +81,6 @@ const WeatherAPI = {
       fetch(`${cwaHost}${id1Wk}?Authorization=${apiKey}`)
     ]);
 
-    // 若回傳 401 代表授權碼錯誤，自動清除快取方便下次重設
     if (res3Hr.status === 401) {
       this.resetApiKey();
       throw new Error("HTTP 401");
@@ -117,7 +112,8 @@ const WeatherAPI = {
     const popList = getEl(town3, "3小時降雨機率").length > 0 ? getEl(town3, "3小時降雨機率") : getEl(town3, "6小時降雨機率");
     const tempsToday = tList.slice(0, 8).map(x => Number(getVal(x, ["Temperature"]))).filter(n => !isNaN(n));
 
-    const slotCount = Math.min(12, tList.length);
+    // 取 8 個逐 3 小時區間（涵蓋 24 小時）
+    const slotCount = Math.min(8, tList.length);
     const hourly = [];
     for (let i = 0; i < slotCount; i++) {
       const timeStr = (tList[i].DataTime || tList[i].StartTime || tList[i].dataTime || "").substring(11, 16);
@@ -144,11 +140,9 @@ const WeatherAPI = {
       windSpeed: getVal(getEl(town3, "風速")[0], ["WindSpeed"]),
       windDir: getVal(getEl(town3, "風向")[0], ["WindDirection"]),
       comfort: getVal(getEl(town3, "舒適度指數")[0], ["ComfortIndexDescription", "ComfortIndex"]),
-      dewPoint: getVal(getEl(town3, "露點溫度")[0], ["DewPoint"]),
       pop: getVal(popList[0], ["ProbabilityOfPrecipitation"]),
       minT: tempsToday.length ? Math.min(...tempsToday) : "--",
-      maxT: tempsToday.length ? Math.max(...tempsToday) : "--",
-      uv: "--"
+      maxT: tempsToday.length ? Math.max(...tempsToday) : "--"
     };
 
     const daily = [];
@@ -160,13 +154,6 @@ const WeatherAPI = {
       const maxT1 = getEl(town1, "最高溫度");
       const minT1 = getEl(town1, "最低溫度");
       const wx1 = getEl(town1, "天氣現象");
-      const uv1 = getEl(town1, "紫外線指數");
-
-      if (uv1[0]) {
-        const uvVal = getVal(uv1[0], ["UVIndex"]);
-        const uvDesc = getVal(uv1[0], ["UVExposureLevel"]);
-        current.uv = `${uvVal} ${uvDesc}`;
-      }
 
       const weekDays = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
       for (let d = 0; d < 5; d++) {

@@ -35,12 +35,10 @@ const UI = {
       document.getElementById('lbl-wind').innerText = `風速 (${current.windDir})`;
       document.getElementById('val-wind').innerHTML = `${current.windSpeed} <small>m/s</small>`;
       document.getElementById('val-humidity').innerHTML = `${current.humidity}<small>%</small>`;
-      document.getElementById('val-uv').innerText = current.uv;
       document.getElementById('val-pop').innerHTML = `${current.pop}<small>%</small>`;
       document.getElementById('val-comfort').innerText = current.comfort;
       document.getElementById('val-wx').innerText = current.wx;
       document.getElementById('val-range').innerText = `${current.minT}° / ${current.maxT}°`;
-      document.getElementById('val-dew').innerText = `${current.dewPoint}°`;
 
       WeatherChart.draw('weather-chart', hourly);
 
@@ -63,7 +61,6 @@ const UI = {
   }
 };
 
-// 點擊右上角地區標題可重設本機儲存的 CWA 授權碼
 document.getElementById('location-title').addEventListener('click', () => {
   if (confirm("是否要清除並重新輸入 CWA 授權碼？")) {
     WeatherAPI.resetApiKey();
