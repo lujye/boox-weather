@@ -1,0 +1,206 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: #FFFFFF;
+  color: #000000;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  width: 100vw;
+  height: 100vh;
+  padding: 16px 22px 10px 22px;
+  overflow: hidden;
+}
+
+.board {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 上半部 */
+.top-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 42%;
+}
+
+.current-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-top: 4px;
+}
+
+.main-icon svg {
+  width: 124px;
+  height: 124px;
+  stroke: #000000;
+  fill: none;
+}
+
+.temp-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.temp-row {
+  display: flex;
+  align-items: flex-start;
+  line-height: 0.9;
+}
+
+.temp-val {
+  font-size: 114px;
+  font-weight: 800;
+  letter-spacing: -4px;
+}
+
+.temp-unit {
+  font-size: 32px;
+  font-weight: 800;
+  margin-top: 8px;
+  margin-left: 4px;
+}
+
+.feels-like {
+  font-size: 21px;
+  font-weight: 800;
+  margin-top: 8px;
+  padding-left: 4px;
+}
+
+/* 右上角地點與5日預報 */
+.forecast-right {
+  width: 54%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.location-title {
+  font-size: 32px;
+  font-weight: 900;
+  width: 100%;
+  text-align: right;
+  border-bottom: 2.5px solid #000000;
+  padding-bottom: 3px;
+  line-height: 1.15;
+}
+
+.date-subtitle {
+  font-size: 19px;
+  font-weight: 800;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.daily-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+  text-align: center;
+  gap: 4px;
+}
+
+.day-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.day-name {
+  font-size: 17px;
+  font-weight: 900;
+  margin-bottom: 3px;
+}
+
+.day-icon svg {
+  width: 42px;
+  height: 42px;
+  stroke: #000000;
+  fill: none;
+}
+
+.day-temps {
+  font-size: 16px;
+  font-weight: 900;
+  margin-top: 3px;
+}
+
+/* 下半部：左 2x5 指標 + 右雙軸圖表 */
+.bottom-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  height: 53%;
+  padding-top: 4px;
+}
+
+.metrics-grid {
+  width: 43%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(5, 1fr);
+  gap: 4px 10px;
+  padding-right: 8px;
+}
+
+.metric-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.metric-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke: #000000;
+  fill: none;
+  flex-shrink: 0;
+}
+
+.metric-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.metric-label {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.metric-value {
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.metric-value small {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.chart-box {
+  width: 56%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+#weather-chart {
+  width: 100%;
+  height: 100%;
+}
+
+/* 底部狀態列 */
+.status-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 800;
+  height: 4%;
+}

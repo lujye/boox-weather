@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Ink 黑白氣象站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="board">
+    <!-- 上半部：左即時氣溫、右地點與5日預報 -->
+    <div class="top-section">
+      <div class="current-left">
+        <div class="main-icon" id="main-icon"></div>
+        <div class="temp-group">
+          <div class="temp-row">
+            <span class="temp-val" id="val-temp">--</span>
+            <span class="temp-unit">°C</span>
+          </div>
+          <div class="feels-like" id="val-at">體感 --°</div>
+        </div>
+      </div>
+
+      <div class="forecast-right">
+        <div class="location-title" id="location-title">定位中...</div>
+        <div class="date-subtitle" id="date-subtitle">--月--日 星期-</div>
+        <div class="daily-row" id="daily-row"></div>
+      </div>
+    </div>
+
+    <!-- 下半部：左 2x5 環境指標、右 24 小時溫雨雙軸趨勢圖 -->
+    <div class="bottom-section">
+      <div class="metrics-grid" id="metrics-grid">
+        <div class="metric-item">
+          <div class="metric-icon" id="ico-sunrise"></div>
+          <div class="metric-text">
+            <span class="metric-label">日出時間</span>
+            <span class="metric-value" id="val-sunrise">--:--</span>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-icon" id="ico-sunset"></div>
+          <div class="metric-text">
+            <span class="metric-label">日落時間</span>
+            <span class="metric-value" id="val-sunset">--:--</span>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-icon" id="ico-wind"></div>
+          <div class="metric-text">
+            <span class="metric-label" id="lbl-wind">風速</span>
+            <span class="metric-value" id="val-wind">-- <small>m/s</small></span>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-icon" id="ico-humidity"></div>
+          <div class="metric-text">
+            <span class="metric-label">相對濕度</span>
+            <span class="metric-value" id="val-humidity">--<small>%</small></span>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-icon" id="ico-uv"></div>
+          <div class="metric-text">
+            <span class="metric-label">紫外線指數</span>
+            <span class="metric-value" id="val-uv">--</span>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-icon" id="ico-pop"></div>
+          <div class="metric-text">
+            <span class="metric-label">降雨機率</span>
+            <span class="metric-value" id="val-pop">--<small>%</small></span>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-icon" id="ico-comfort"></div>
+          <div class="metric-text">
+            <span class="metric-label">舒適度</span>
+            <span class="metric-value" id="val-comfort">--</span>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-icon" id="ico-wx"></div>
+          <div class="metric-text">
+            <span class="metric-label">天氣現象</span>
+            <span class="metric-value" id="val-wx">--</span>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-icon" id="ico-range"></div>
+          <div class="metric-text">
+            <span class="metric-label">今日高低溫</span>
+            <span class="metric-value" id="val-range">--° / --°</span>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-icon" id="ico-dew"></div>
+          <div class="metric-text">
+            <span class="metric-label">露點溫度</span>
+            <span class="metric-value" id="val-dew">--°</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <svg id="weather-chart" viewBox="0 0 480 200" preserveAspectRatio="none"></svg>
+      </div>
+    </div>
+
+    <!-- 最底部狀態列 -->
+    <div class="status-footer">
+      <span id="status-update">↻ 更新中...</span>
+      <span id="status-loc">⌖ 定位中</span>
+      <span id="status-bat">🔋 --%</span>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="icons.js"></script>
+  <script src="chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
